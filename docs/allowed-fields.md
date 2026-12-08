@@ -8,7 +8,7 @@ Quais campos de `data` do evento `alert.firing` e `alert.resolved` (`$defs.alert
 | `environment` | D0 | sim | identificador de código (ADR-0011) |
 | `rule_id` | D0 | sim | identificador de código; escolhe as consultas fixas de evidência (D-06) |
 | `rule_name` | D0 | não | texto do emissor, superfície de injeção (D-44) |
-| `fingerprint` | D0 | não | chave interna do Workflow, sem valor para a triagem |
+| `fingerprint` | D0 | sim | identificador de código (ADR-0011); chave estável da regra mais série |
 | `severity` | D0 | sim | enum fechado |
 | `metric` | D0 | sim | nome de métrica, identificador de código (ADR-0011) |
 | `observed_value` | D0 | sim | número de métrica, sem payload |
