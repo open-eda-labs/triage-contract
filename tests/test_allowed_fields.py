@@ -1,7 +1,6 @@
 """docs/allowed-fields.md cobre exatamente os campos de data do alerta."""
 
 import pathlib
-import re
 
 import yaml
 
