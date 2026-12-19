@@ -12,6 +12,7 @@ Formato baseado em Keep a Changelog; versões seguem semver.
 - `AGENTS.md` e skills `triage-recommendation` e `vuln-fix-maven`.
 - CI com lint (workflow reutilizável da org) e pytest, com `timeout-minutes: 5` por job.
 - Schemas e exemplos passam a ser YAML.
+- `docs/allowed-fields.md`: classe de dado (D-42) de cada campo de `data` do alerta e se vai ao modelo; `tests/test_allowed_fields.py` garante que a tabela cobre o schema.
 - README: seções "O que o schema não garante" e "Escolhas [P] a confirmar".
 
 ### Endurecido após revisão independente
