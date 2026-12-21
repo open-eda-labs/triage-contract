@@ -4,6 +4,10 @@ Formato baseado em Keep a Changelog; versões seguem semver.
 
 ## [0.1.0] - não lançada
 
+### Mudado
+
+- Exemplos: o serviço passa de `demo-service` a `pay-query-ms` (o repositório foi renomeado). Os `rule_id` ficam, porque são chaves do registro do `triage-eval`.
+
 ### Adicionado
 
 - `schemas/alert-event.yaml`: envelope CloudEvents 1.0 com `traceparent` e `dataref`; tipos `alert.firing`, `alert.resolved` e `vulnerability.detected`.

@@ -153,7 +153,7 @@ def test_safe_text_rejects_line_breaks(char):
 
 
 @pytest.mark.parametrize("text", [
-    "java.lang.OutOfMemoryError no pod demo-service",
+    "java.lang.OutOfMemoryError no pod pay-query-ms",
     "data: 14/11, latência p95 em 2.17.1",
     "requests/failed acima de 10 por minuto",
 ])
