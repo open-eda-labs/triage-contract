@@ -4,6 +4,12 @@ Formato baseado em Keep a Changelog; versões seguem semver.
 
 ## [0.1.0] - não lançada
 
+### Adicionado para o CI fixer (ADR-0023)
+
+- Evento `io.github.open-eda-labs.ci.failed`, com `source` `/github/<org>`, id `<owner/repo>:<run_id>:<run_attempt>` e `data` em `$defs.ciData` (repositório, execução, tentativa, workflow, commit, branch e início). O log fica atrás de `dataref`.
+- Saída `kind: ci_fix` com o bloco `ci` (`reproduced`, `evidence`; `pr_number` e `patch_sha256` só com PR). PR aberto: `pr_opened`, com prompt e modelo. Não reproduziu: `no_change` com `reproduced: false`. Precisa de pessoa: `no_change` com `reproduced: true` e `escalate`.
+- `docs/allowed-fields.md`: tabela da classe de dado dos campos do `ci.failed`, coberta pelo teste.
+
 ### Mudado
 
 - Exemplos: o serviço passa de `demo-service` a `pay-query-ms` (o repositório foi renomeado). Os `rule_id` ficam, porque são chaves do registro do `triage-eval`.
