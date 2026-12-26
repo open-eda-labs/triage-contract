@@ -38,8 +38,9 @@ O lint é o workflow reutilizável da org (repositório `.github`), chamado pelo
 | `io.github.open-eda-labs.alert.firing` | `/grafana/<instância>`, `/azure-monitor/<instância>`, `/datadog/<instância>` | alerta |
 | `io.github.open-eda-labs.alert.resolved` | idem | alerta, com `ends_at` |
 | `io.github.open-eda-labs.vulnerability.detected` | `/osv-scanner/<instância>`, `/dependabot/<instância>` | vulnerabilidade Maven |
+| `io.github.open-eda-labs.ci.failed` | `/github/<organização>` | execução do GitHub Actions que falhou (ADR-0023) |
 
-Duplicata é o mesmo par `source` + `id`. No achado do OSV-Scanner, `id` = `<advisory>:<owner/repo>:<groupId:artifactId>`.
+Duplicata é o mesmo par `source` + `id`. No achado do OSV-Scanner, `id` = `<advisory>:<owner/repo>:<groupId:artifactId>`. Na falha de CI, `id` = `<owner/repo>:<run_id>:<run_attempt>`.
 
 `dataref` aceita só `s3://` e `https://`, sem porta, credencial, query, fragmento nem segmentos `.` ou `..`. O consumidor só resolve hosts da sua allowlist; o schema não sabe quais são.
 
@@ -92,8 +93,8 @@ Escolhas feitas neste contrato onde o plano não decide. Valem até o dono confi
 7. `status: recommended` para a recomendação read-only; vai além da tabela do plano, que só traz `pr_opened`, `no_change` e `failed`.
 8. `confidence` como enum `low`, `medium`, `high`.
 9. Tipos de `suggested_action` (`investigate`, `escalate`, `rollback_change`, `scale_resource`, `restart_component`, `review_pr`, `no_action`); o plano não define enum.
-10. Regras condicionais: `not_enough_evidence` exige zero hipóteses; `failed` exige `failure_reason`; `pr_opened` exige PR, hash e versão; `no_change` proíbe hash e PR; vuln_fix sem hipóteses.
-11. `kind` (`triage`, `vuln_fix`), `failure_reason` (com valores por `kind`) e `fix.level` (`N1`, `N2`) vão além da tabela do plano.
+10. Regras condicionais: `not_enough_evidence` exige zero hipóteses; `failed` exige `failure_reason`; `pr_opened` exige PR, hash e versão; `no_change` proíbe hash e PR; vuln_fix e ci_fix sem hipóteses; ci_fix com PR exige `reproduced: true`, prompt e modelo.
+11. `kind` (`triage`, `vuln_fix`, `ci_fix`), `failure_reason` (com valores por `kind`) e `fix.level` (`N1`, `N2`) vão além da tabela do plano.
 12. Filtro de texto livre e o resíduo de domínio nu delegado ao publicador.
 13. `versions`: `schema` em `0.1.x`, `prompt` em `nome.vN`, `model` como nome lógico, opcional só no N1.
 14. Saída do N2: patch pronto devolve só `/out/patch.diff`; o passo de publicação escreve `recommendation.json` com `pr_opened`.

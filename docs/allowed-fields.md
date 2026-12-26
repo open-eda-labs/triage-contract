@@ -16,3 +16,17 @@ Quais campos de `data` do evento `alert.firing` e `alert.resolved` (`$defs.alert
 | `unit` | D0 | sim | unidade curta, padrão fechado |
 | `starts_at` | D0 | sim | timestamp operacional |
 | `ends_at` | D0 | sim | timestamp operacional |
+
+## Campos do evento de CI
+
+Campos de `data` do evento `ci.failed` (`$defs.ciData`, ADR-0023). São todos identificadores de código ou números do GitHub, D0 pela ADR-0011. O log do job não está aqui: fica atrás de `dataref`, vai ao modelo do `fix` só como trecho e é texto não confiável, num passo sem credencial do GitHub.
+
+| Campo | Classe | Vai ao modelo | Motivo |
+|---|---|---|---|
+| `repository` | D0 | sim | identificador de código (ADR-0011) |
+| `run_id` | D0 | sim | número da execução no GitHub |
+| `run_attempt` | D0 | sim | número da tentativa |
+| `workflow` | D0 | sim | caminho do arquivo do workflow, identificador de código |
+| `head_sha` | D0 | sim | commit, identificador de código |
+| `head_branch` | D0 | sim | nome da branch, identificador de código (ADR-0011) |
+| `started_at` | D0 | sim | timestamp operacional |

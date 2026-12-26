@@ -942,3 +942,226 @@
     suggested_action:
       type: scale_resource
       text: Aumentar o pool de conexões ou réplicas do pay-query-ms e acompanhar a latência p95
+- name: ci-fix-pr-opened
+  valid: true
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+      prompt: ci-fix.v1
+      model: code-default
+    hypotheses: []
+    not_enough_evidence: false
+    status: pr_opened
+    suggested_action:
+      type: review_pr
+      text: Arredondamento do estorno corrigido; revisar o diff e o CI do PR
+    ci:
+      reproduced: true
+      patch_sha256: 5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5
+      pr_number: 42
+      evidence:
+        - collector: github-actions
+          query_id: failed-job-log
+          value: 'TestRefund falhou: esperado 1000, veio 999'
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: a mesma falha no mesmo commit
+- name: ci-fix-not-reproduced
+  valid: true
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+    hypotheses: []
+    not_enough_evidence: false
+    status: no_change
+    suggested_action:
+      type: no_action
+      text: A falha não se repete no mesmo commit; instabilidade ou problema do GitHub
+    ci:
+      reproduced: false
+      evidence:
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: verde no mesmo commit
+- name: ci-fix-needs-person
+  valid: true
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+    hypotheses: []
+    not_enough_evidence: false
+    status: no_change
+    suggested_action:
+      type: escalate
+      text: O teste parece errado; o agente não muda teste
+    ci:
+      reproduced: true
+      evidence:
+        - collector: github-actions
+          query_id: failed-job-log
+          value: 'TestRefund falhou: esperado 1000, veio 999'
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: a mesma falha no mesmo commit
+- name: ci-fix-not-reproduced-with-pr
+  valid: false
+  rule:
+    - const
+    - not
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+      prompt: ci-fix.v1
+      model: code-default
+    hypotheses: []
+    not_enough_evidence: false
+    status: pr_opened
+    suggested_action:
+      type: review_pr
+      text: Revisar o diff
+    ci:
+      reproduced: false
+      patch_sha256: 5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5
+      pr_number: 42
+      evidence:
+        - collector: github-actions
+          query_id: failed-job-log
+          value: 'TestRefund falhou: esperado 1000, veio 999'
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: a mesma falha no mesmo commit
+- name: ci-fix-without-ci
+  valid: false
+  rule:
+    - required
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+    hypotheses: []
+    not_enough_evidence: false
+    status: no_change
+    suggested_action:
+      type: no_action
+      text: Nada a fazer
+- name: ci-fix-pr-opened-without-model
+  valid: false
+  rule:
+    - required
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+    hypotheses: []
+    not_enough_evidence: false
+    status: pr_opened
+    suggested_action:
+      type: review_pr
+      text: Revisar o diff
+    ci:
+      reproduced: true
+      patch_sha256: 5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5
+      pr_number: 42
+      evidence:
+        - collector: github-actions
+          query_id: failed-job-log
+          value: 'TestRefund falhou: esperado 1000, veio 999'
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: a mesma falha no mesmo commit
+- name: ci-fix-pr-opened-without-pr-number
+  valid: false
+  rule:
+    - required
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+      prompt: ci-fix.v1
+      model: code-default
+    hypotheses: []
+    not_enough_evidence: false
+    status: pr_opened
+    suggested_action:
+      type: review_pr
+      text: Revisar o diff
+    ci:
+      reproduced: true
+      patch_sha256: 5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5
+      evidence:
+        - collector: github-actions
+          query_id: failed-job-log
+          value: 'TestRefund falhou: esperado 1000, veio 999'
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: a mesma falha no mesmo commit
+- name: ci-fix-with-fix-block
+  valid: false
+  rule:
+    - not
+  doc:
+    kind: ci_fix
+    trace_id: 4bf92f3577b34da6a3ce929d0e0e4736
+    event:
+      source: /github/open-eda-labs
+      id: open-eda-labs/pay-command-ms:12345678901:1
+    versions:
+      schema: 0.1.0
+    hypotheses: []
+    not_enough_evidence: false
+    status: no_change
+    suggested_action:
+      type: no_action
+      text: Nada a fazer
+    ci:
+      reproduced: false
+      evidence:
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: verde no mesmo commit
+    fix:
+      advisory_id: CVE-2021-44228
+      package: a:b
+      from_version: '1'
+      level: N1
+      ci_status: not_run
+      rescan: not_run
+      evidence:
+        - collector: github-actions
+          query_id: failed-job-log
+          value: 'TestRefund falhou: esperado 1000, veio 999'
+        - collector: ci-reproduce
+          query_id: go-test-race
+          value: a mesma falha no mesmo commit
